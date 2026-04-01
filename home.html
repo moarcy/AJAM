@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJAM 2025 — Associação Jacobinense de Artes Marciais</title>
+  <meta name="description" content="Associação Jacobinense de Artes Marciais — Difundindo esportes de combate, promovendo saúde, educação e integração em Jacobina, Bahia.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Base ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red-deep:    #9E0A0A;
+      --red-main:    #CC1A1A;
+      --red-mid:     #B91010;
+      --orange-fire: #E04A18;
+      --orange-warm: #F07040;
+      --white:       #FFFFFF;
+      --gray-dark:   #1A1A1A;
+      --gray-mid:    #444444;
+      --gray-light:  #F5F5F5;
+      --shadow:      0 4px 24px rgba(0,0,0,.14);
+      --shadow-lg:   0 8px 40px rgba(0,0,0,.22);
+      --radius:      14px;
+      --transition:  .3s cubic-bezier(.25,.8,.25,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; letter-spacing: .5px; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── Navbar ────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: rgba(20,5,5,.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 16px rgba(0,0,0,.35);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--orange-fire);
+    }
+
+    .nav-brand span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--orange-warm); }
+
+    /* ── Fade-in animation ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-main) 35%, var(--orange-fire) 70%, var(--orange-warm) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(255,255,255,.06) 0%, transparent 70%);
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .hero-logo-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.25);
+      animation: spin-slow 12s linear infinite;
+    }
+
+    .hero-logo-ring::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%;
+      transform: translateX(-50%);
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--orange-warm);
+      box-shadow: 0 0 12px var(--orange-warm);
+    }
+
+    @keyframes spin-slow {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-logo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.9);
+      box-shadow: 0 0 60px rgba(0,0,0,.4), 0 0 0 8px rgba(255,255,255,.08);
+      object-fit: cover;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--red-deep);
+      color: var(--white);
+      font-family: 'Oswald', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      text-shadow: 0 4px 24px rgba(0,0,0,.4);
+      margin-bottom: .5rem;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(255,255,255,.88);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: center;
+    }
+
+    .hero-contact-chip {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--white);
+      padding: .5rem 1.1rem;
+      border-radius: 30px;
+      font-size: .88rem;
+      backdrop-filter: blur(6px);
+      transition: background var(--transition);
+    }
+
+    .hero-contact-chip:hover { background: rgba(255,255,255,.22); }
+
+    /* ── Section base ──────────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange-fire);
+      margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gray-dark);
+      margin-bottom: 1.2rem;
+      line-height: 1.15;
+    }
+
+    .section-title span { color: var(--red-main); }
+
+    .divider {
+      width: 56px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red-main), var(--orange-warm));
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Sobre ─────────────────────────────────────────────── */
+    #sobre { background: var(--white); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .sobre-text p {
+      color: var(--gray-mid);
+      margin-bottom: 1rem;
+      font-size: 1.02rem;
+    }
+
+    .stats-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--red-main), var(--orange-fire));
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      color: var(--white);
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .stat-label {
+      font-size: .85rem;
+      opacity: .9;
+      font-weight: 500;
+    }
+
+    .historia-box {
+      margin-top: 2rem;
+      padding: 1.6rem 2rem;
+      border-left: 4px solid var(--orange-fire);
+      background: var(--gray-light);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .historia-box p { color: var(--gray-mid); margin-bottom: .75rem; }
+    .historia-box p:last-child { margin-bottom: 0; }
+
+    /* ── Realizações ───────────────────────────────────────── */
+    #realizacoes {
+      background: var(--gray-light);
+    }
+
+    .realizacoes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .realiz-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border-top: 3px solid transparent;
+    }
+
+    .realiz-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-top-color: var(--orange-fire);
+    }
+
+    .realiz-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .realiz-body {}
+
+    .realiz-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--red-main);
+      letter-spacing: .5px;
+      margin-bottom: .35rem;
+    }
+
+    .realiz-desc {
+      font-size: .9rem;
+      color: var(--gray-mid);
+      line-height: 1.5;
+    }
+
+    /* ── Viagens ───────────────────────────────────────────── */
+    #viagens {
+      background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-main) 60%, var(--orange-fire) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #viagens::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(255,255,255,.05) 0%, transparent 60%);
+    }
+
+    #viagens .section-title { color: var(--white); }
+    #viagens .section-label { color: var(--orange-warm); }
+    #viagens .divider { background: linear-gradient(90deg, var(--white), rgba(255,255,255,.2)); }
+
+    .viagens-intro {
+      color: rgba(255,255,255,.8);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    .viagens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .viagem-chip {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50px;
+      padding: .75rem 1.2rem;
+      backdrop-filter: blur(6px);
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .viagem-chip:hover {
+      background: rgba(255,255,255,.2);
+      transform: translateY(-2px);
+    }
+
+    .viagem-pin { font-size: 1.2rem; }
+
+    .viagem-info {}
+
+    .viagem-city {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--white);
+      letter-spacing: .5px;
+    }
+
+    .viagem-state {
+      font-size: .78rem;
+      color: rgba(255,255,255,.65);
+    }
+
+    /* ── Parcerias ─────────────────────────────────────────── */
+    #parcerias { background: var(--white); }
+
+    .parcerias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .parcerias-text p {
+      color: var(--gray-mid);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .parcerias-highlight {
+      background: linear-gradient(135deg, var(--red-main), var(--orange-fire));
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .parcerias-highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .parceria-icon-wrap {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .parceria-item-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin-bottom: .2rem;
+    }
+
+    .parceria-item-desc {
+      font-size: .85rem;
+      opacity: .85;
+    }
+
+    /* ── Calendário ────────────────────────────────────────── */
+    #calendario { background: var(--gray-light); }
+
+    .calendario-intro {
+      max-width: 720px;
+      color: var(--gray-mid);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .cal-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--orange-fire);
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.4rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .cal-header:hover { background: var(--gray-light); }
+
+    .cal-month-wrap {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+    }
+
+    .cal-month-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-main), var(--orange-fire));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .cal-month-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+    }
+
+    .cal-month-activity {
+      font-size: .8rem;
+      color: var(--gray-mid);
+    }
+
+    .cal-arrow {
+      font-size: .75rem;
+      color: var(--gray-mid);
+      transition: transform var(--transition);
+    }
+
+    .cal-item.open .cal-arrow { transform: rotate(180deg); }
+
+    .cal-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s cubic-bezier(.25,.8,.25,1);
+    }
+
+    .cal-item.open .cal-body { max-height: 400px; }
+
+    .cal-content {
+      padding: 1rem 1.4rem 1.4rem;
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+
+    .cal-content .tag {
+      display: inline-block;
+      background: rgba(224,74,24,.1);
+      color: var(--orange-fire);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .2rem .75rem;
+      border-radius: 20px;
+      margin-bottom: .6rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .cal-content p {
+      font-size: .9rem;
+      color: var(--gray-mid);
+      line-height: 1.6;
+    }
+
+    .cal-content strong {
+      color: var(--gray-dark);
+      font-weight: 600;
+    }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    #footer {
+      background: var(--gray-dark);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--orange-fire);
+    }
+
+    .footer-logo-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-tagline {
+      font-size: .88rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.6;
+    }
+
+    .footer-section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      margin-bottom: .85rem;
+    }
+
+    .footer-contact-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    .footer-contact-text {
+      font-size: .88rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.5;
+    }
+
+    .footer-presidente {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+
+    .footer-pres-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: .2rem;
+    }
+
+    .footer-pres-role {
+      font-size: .8rem;
+      color: var(--orange-warm);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-sign-note {
+      font-size: .85rem;
+      color: rgba(255,255,255,.55);
+      font-style: italic;
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .footer-copy {
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+    }
+
+    .footer-cnpj {
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: .5px;
+    }
+
+    /* ── scroll-margin-top para offset da navbar fixa ─────── */
+    section, footer { scroll-margin-top: 70px; }
+
+    /* ── Barra de progresso de leitura ─────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red-main), var(--orange-warm));
+      z-index: 2000;
+      transition: width .1s linear;
+    }
+
+    /* ── Hamburguer button ──────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1100;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile drawer ──────────────────────────────────────── */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 1050;
+      backdrop-filter: blur(3px);
+    }
+
+    .nav-overlay.visible { display: block; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0; right: -280px;
+      height: 100%;
+      width: 260px;
+      background: #180808;
+      z-index: 1060;
+      padding: 5rem 1.5rem 2rem;
+      transition: right .35s cubic-bezier(.25,.8,.25,1);
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .nav-drawer.open { right: 0; }
+
+    .nav-drawer a {
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .75rem 1rem;
+      border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-drawer a:hover {
+      background: rgba(255,255,255,.08);
+      color: var(--orange-warm);
+    }
+
+    /* ── Scroll spy active link ─────────────────────────────── */
+    .nav-links a.active {
+      color: var(--orange-warm);
+      position: relative;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--orange-warm);
+      border-radius: 2px;
+    }
+
+    /* ── Scroll indicator (hero) ────────────────────────────── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.65);
+      font-size: .75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      animation: fade-bounce 2s ease infinite;
+      z-index: 2;
+      cursor: pointer;
+      transition: opacity .4s;
+    }
+
+    .scroll-indicator.hidden { opacity: 0; pointer-events: none; }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      stroke: rgba(255,255,255,.7);
+      fill: none;
+    }
+
+    @keyframes fade-bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: .7; }
+      50%       { transform: translateX(-50%) translateY(8px); opacity: 1; }
+    }
+
+    /* ── Back to top ────────────────────────────────────────── */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-main), var(--orange-fire));
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.3);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .3s, transform .3s;
+      font-size: 1.2rem;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #back-to-top:hover { filter: brightness(1.15); }
+
+    /* ── Seção Citação ──────────────────────────────────────── */
+    #citacao {
+      background: var(--gray-dark);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #citacao::before {
+      content: '\"';
+      position: absolute;
+      top: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Oswald', sans-serif;
+      font-size: 14rem;
+      color: rgba(255,255,255,.025);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .citacao-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 600;
+      color: var(--white);
+      max-width: 760px;
+      margin: 0 auto .75rem;
+      line-height: 1.3;
+      letter-spacing: .5px;
+    }
+
+    .citacao-text em {
+      color: var(--orange-warm);
+      font-style: normal;
+    }
+
+    .citacao-autor {
+      font-size: .9rem;
+      color: rgba(255,255,255,.45);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sobre-grid,
+      .parcerias-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+
+      .stats-box { grid-template-columns: 1fr 1fr; }
+
+      .calendar-grid { grid-template-columns: 1fr; }
+
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    @media (max-width: 560px) {
+      .stats-box { grid-template-columns: 1fr; }
+      .viagens-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Barra de progresso de leitura -->
+<div id="progress-bar"></div>
+
+<!-- Botão voltar ao topo -->
+<button id="back-to-top" aria-label="Voltar ao topo">↑</button>
+
+<!-- Overlay do menu mobile -->
+<div class="nav-overlay" id="nav-overlay" onclick="closeDrawer()"></div>
+
+<!-- Drawer menu mobile -->
+<nav class="nav-drawer" id="nav-drawer" aria-label="Menu mobile">
+  <a href="#sobre" onclick="closeDrawer()">Sobre</a>
+  <a href="#realizacoes" onclick="closeDrawer()">Realizações</a>
+  <a href="#viagens" onclick="closeDrawer()">Viagens</a>
+  <a href="#parcerias" onclick="closeDrawer()">Parcerias</a>
+  <a href="#calendario" onclick="closeDrawer()">Calendário 2025</a>
+  <a href="#footer" onclick="closeDrawer()">Contato</a>
+</nav>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Navegação principal">
+  <a href="#hero" class="nav-brand">
+    <img src="image.png" alt="Logo AJAM">
+    <span>A.J.A.M</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#sobre" data-section="sobre">Sobre</a></li>
+    <li><a href="#realizacoes" data-section="realizacoes">Realizações</a></li>
+    <li><a href="#viagens" data-section="viagens">Viagens</a></li>
+    <li><a href="#parcerias" data-section="parcerias">Parcerias</a></li>
+    <li><a href="#calendario" data-section="calendario">Calendário 2025</a></li>
+    <li><a href="#footer" data-section="footer">Contato</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu" aria-expanded="false" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-logo-wrap reveal">
+    <div class="hero-logo-ring"></div>
+    <img class="hero-logo" src="image.png" alt="Logotipo AJAM">
+  </div>
+
+  <div class="hero-badge reveal">Janeiro de 2025</div>
+
+  <h1 class="hero-title reveal">AJAM 2025</h1>
+
+  <p class="hero-sub reveal">Associação Jacobinense de Artes Marciais<br>Jacobina — Bahia</p>
+
+  <div class="hero-contacts reveal">
+    <span class="hero-contact-chip">📞 (74) 99808-2690</span>
+    <span class="hero-contact-chip">✉️ ajacobinensedeartesmarciais@hotmail.com</span>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" id="scroll-indicator" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})" aria-hidden="true">
+    <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    Role para descobrir
+  </div>
+</section>
+
+<!-- ══ SOBRE ════════════════════════════════════════════════════ -->
+<section id="sobre">
+  <div class="container">
+    <p class="section-label reveal">Quem somos</p>
+    <h2 class="section-title reveal">Sobre a <span>AJAM</span></h2>
+    <div class="divider reveal"></div>
+
+    <div class="sobre-grid">
+      <div class="sobre-text reveal">
+        <p>
+          A Associação Jacobinense de Artes Marciais é uma entidade civil, de direito privado,
+          com caráter organizacional, assistencial, desportivo, social, educacional, cultural e
+          recreativo, <strong>sem fins lucrativos</strong>, políticos ou partidários.
+        </p>
+        <p>
+          Fundada em 2022 (embora tenha raízes desde 2010) no Município de Jacobina,
+          Estado da Bahia, com a finalidade de difundir a prática esportiva das artes marciais
+          e demais lutas.
+        </p>
+        <p>
+          Além disso, a associação busca organizar eventos como competições, cursos,
+          aulões, torneios e seminários, proporcionando à comunidade oportunidades de lazer,
+          entretenimento, turismo, geração de renda local e, principalmente, ações sociais
+          por meio da realização de eventos esportivos.
+        </p>
+
+        <div class="historia-box">
+          <p>
+            Desde a sua origem em 2010, a Associação tem desempenhado um papel fundamental
+            ao mediar a participação de atletas em várias competições e eventos de luta em suas
+            respectivas modalidades.
+          </p>
+          <p>
+            O objetivo é proporcionar oportunidades adicionais para que possam aprimorar suas
+            habilidades e compreender plenamente as nuances de suas modalidades.
+          </p>
+        </div>
+      </div>
+
+      <div class="stats-box reveal" id="stats-box">
+        <div class="stat-card">
+          <div class="stat-number" data-count="2010" data-suffix="">0</div>
+          <div class="stat-label">Primeiros passos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="2022" data-suffix="">0</div>
+          <div class="stat-label">Fundação oficial</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="10" data-suffix="+">0</div>
+          <div class="stat-label">Cidades alcançadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">🥋</div>
+          <div class="stat-label">Jiu-Jitsu &amp; Artes Marciais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CITAÇÃO ═════════════════════════════════════════════════ -->
+<section id="citacao" aria-label="Citação inspiracional">
+  <div class="container reveal">
+    <p class="citacao-text">
+      O esporte transforma <em>vidas</em> — e as artes marciais constroem <em>caráter</em>.
+    </p>
+    <p class="citacao-autor">A.J.A.M — Jacobina, Bahia</p>
+  </div>
+</section>
+
+<!-- ══ REALIZAÇÕES ══════════════════════════════════════════════ -->
+<section id="realizacoes">
+  <div class="container">
+    <p class="section-label reveal">O que fizemos</p>
+    <h2 class="section-title reveal">Realizações <span>2024</span></h2>
+    <div class="divider reveal"></div>
+
+    <div class="realizacoes-grid">
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">🏫</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Apresentação nas Escolas</div>
+          <div class="realiz-desc">Apresentação do atleta como uma opção profissional para as crianças, na Escola Desiderata.</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">👩</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Lute como uma Mulher</div>
+          <div class="realiz-desc">Workshop de defesa pessoal em homenagem ao mês da mulher, promovendo empoderamento feminino.</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">🥇</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Campeonato Brasileiro de Jiu-Jitsu</div>
+          <div class="realiz-desc">Participação dos atletas no maior campeonato de jiu-jítsu em solo nacional (CBJJ).</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">🏆</div>
+        <div class="realiz-body">
+          <div class="realiz-title">II Jacobina Open de Jiu-Jitsu</div>
+          <div class="realiz-desc">Segunda edição do campeonato de jiu-jitsu, consolidando o evento na região.</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">💛</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Setembro Amarelo</div>
+          <div class="realiz-desc">Palestra sobre prevenção ao suicídio em parceria com a turma de psicologia da Faculdade Ages.</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">🎁</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Doação de Cestas Básicas</div>
+          <div class="realiz-desc">Doação de alimentos arrecadados no campeonato Jacobina Open de Jiu-Jitsu.</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">🛡️</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Curso de Formação GCM</div>
+          <div class="realiz-desc">Participação no curso de formação para agentes da Guarda Municipal de Jacobina.</div>
+        </div>
+      </div>
+
+      <div class="realiz-card reveal">
+        <div class="realiz-icon">📋</div>
+        <div class="realiz-body">
+          <div class="realiz-title">Lei de Incentivo ao Esporte</div>
+          <div class="realiz-desc">Curso para a criação de projetos esportivos da Lei de Incentivo ao Esporte.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIAGENS ══════════════════════════════════════════════════ -->
+<section id="viagens">
+  <div class="container">
+    <p class="section-label reveal">Onde estivemos</p>
+    <h2 class="section-title reveal">Viagens <span style="color:rgba(255,255,255,.7)">2024</span></h2>
+    <div class="divider reveal"></div>
+    <p class="viagens-intro reveal">A AJAM marcou presença em competições e eventos por todo o Brasil, levando o nome de Jacobina a diversas cidades.</p>
+
+    <div class="viagens-grid">
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Irecê</div>
+          <div class="viagem-state">Bahia</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Vitória</div>
+          <div class="viagem-state">Espírito Santo</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Petrópolis</div>
+          <div class="viagem-state">Rio de Janeiro</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Campo Formoso</div>
+          <div class="viagem-state">Bahia</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Barueri</div>
+          <div class="viagem-state">São Paulo</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Senhor do Bonfim</div>
+          <div class="viagem-state">Bahia</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Morro do Chapéu</div>
+          <div class="viagem-state">Bahia</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Petrolina</div>
+          <div class="viagem-state">Pernambuco</div>
+        </div>
+      </div>
+
+      <div class="viagem-chip reveal">
+        <span class="viagem-pin">📍</span>
+        <div class="viagem-info">
+          <div class="viagem-city">Salvador</div>
+          <div class="viagem-state">Bahia</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARCERIAS ════════════════════════════════════════════════ -->
+<section id="parcerias">
+  <div class="container">
+    <p class="section-label reveal">Colaborações</p>
+    <h2 class="section-title reveal">Nossas <span>Parcerias</span></h2>
+    <div class="divider reveal"></div>
+
+    <div class="parcerias-grid">
+      <div class="parcerias-text reveal">
+        <p>
+          Cada iniciativa da AJAM é fruto de colaborações com diversas instituições ligadas às
+          artes marciais, envolvendo equipes e professores locais de cada modalidade, além de
+          grupos de outras regiões do nosso estado.
+        </p>
+        <p>
+          É importante destacar também o apoio fundamental que recebemos, em ocasiões
+          específicas, de instituições públicas e empresas locais, que contribuem financeiramente
+          para cobrir nossos custos.
+        </p>
+        <p>
+          Essas parcerias não só fortalecem a infraestrutura dos eventos organizados, mas
+          também promovem a troca de experiências e conhecimentos entre os diferentes
+          participantes.
+        </p>
+        <p>
+          Através dessas colaborações, conseguimos oferecer oportunidades de aprimoramento
+          técnico e crescimento pessoal, além de fomentar o espírito esportivo e a integração
+          comunitária.
+        </p>
+        <p>
+          Continuamos empenhados em expandir nossa rede de parcerias, buscando sempre
+          novas formas de enriquecer o cenário das artes marciais em nossa região.
+        </p>
+      </div>
+
+      <div class="parcerias-highlight reveal">
+        <div class="parcerias-highlight-item">
+          <div class="parceria-icon-wrap">🥋</div>
+          <div>
+            <div class="parceria-item-title">Equipes & Professores Locais</div>
+            <div class="parceria-item-desc">Colaboração com profissionais de cada modalidade de artes marciais da região.</div>
+          </div>
+        </div>
+        <div class="parcerias-highlight-item">
+          <div class="parceria-icon-wrap">🏛️</div>
+          <div>
+            <div class="parceria-item-title">Instituições Públicas</div>
+            <div class="parceria-item-desc">Apoio de instituições governamentais em eventos e ações sociais específicos.</div>
+          </div>
+        </div>
+        <div class="parcerias-highlight-item">
+          <div class="parceria-icon-wrap">🏢</div>
+          <div>
+            <div class="parceria-item-title">Empresas Locais</div>
+            <div class="parceria-item-desc">Patrocínio e apoio de empresas da cidade para viabilizar nossos eventos.</div>
+          </div>
+        </div>
+        <div class="parcerias-highlight-item">
+          <div class="parceria-icon-wrap">🌍</div>
+          <div>
+            <div class="parceria-item-title">Equipes de Outras Regiões</div>
+            <div class="parceria-item-desc">Intercâmbio com grupos de outros estados, enriquecendo a troca técnica.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALENDÁRIO ═══════════════════════════════════════════════ -->
+<section id="calendario">
+  <div class="container">
+    <p class="section-label reveal">O que vem por aí</p>
+    <h2 class="section-title reveal">Calendário <span>2025</span></h2>
+    <div class="divider reveal"></div>
+
+    <p class="calendario-intro reveal">
+      Com a intenção de implementar ações que incentivem atividades integrativas relacionadas
+      a temas específicos das artes marciais e esportes de combate, além de conectar o esporte
+      de maneira lúdica e singular, a AJAM apresenta o seguinte calendário para 2025.
+      <em>Clique em cada mês para ver os detalhes.</em>
+    </p>
+
+    <div class="calendar-grid">
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Jan</div>
+            <div>
+              <div class="cal-month-name">Janeiro</div>
+              <div class="cal-month-activity">Primeiros Socorros</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Infantil</span>
+            <p><strong>Atividade:</strong> Ação de primeiros socorros para crianças</p>
+            <p>Ensinar noções básicas de primeiros socorros para crianças de 5 a 15 anos, utilizando uma abordagem prática e divertida, preparando-as para agir em situações simples de emergência.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Fev</div>
+            <div>
+              <div class="cal-month-name">Fevereiro</div>
+              <div class="cal-month-activity">Volta às Aulas</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Ensino Fundamental e Médio</span>
+            <p><strong>Atividade:</strong> Volta às aulas</p>
+            <p>Visitar escolas apresentando a prática dos esportes de luta como fator de proteção contra o bullying.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Mar</div>
+            <div>
+              <div class="cal-month-name">Março</div>
+              <div class="cal-month-activity">Mês da Mulher</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Empoderamento Feminino</span>
+            <p><strong>Atividade:</strong> Dia da mulher</p>
+            <p>Evento de defesa pessoal com workshops práticos, palestras e demonstrações, promovendo empoderamento feminino.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Abr</div>
+            <div>
+              <div class="cal-month-name">Abril</div>
+              <div class="cal-month-activity">Campeonato Brasileiro</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Competição Nacional</span>
+            <p><strong>Atividade:</strong> Campeonato Brasileiro</p>
+            <p>Participação na CBJJ em Barueri - SP, buscando apoio para envio de atletas ao maior campeonato de jiu-jitsu do país.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Mai</div>
+            <div>
+              <div class="cal-month-name">Maio</div>
+              <div class="cal-month-activity">Jacobina Open</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Campeonato Local</span>
+            <p><strong>Atividade:</strong> III Jacobina Open de Jiu-Jitsu</p>
+            <p>Terceira edição do tradicional campeonato de jiu-jitsu de Jacobina, reunindo atletas de toda a região.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Jul</div>
+            <div>
+              <div class="cal-month-name">Julho</div>
+              <div class="cal-month-activity">Jiu-Jitsu e TDAH</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Saúde Mental</span>
+            <p>Benefícios do jiu-jitsu no TDAH, controle emocional e desenvolvimento social em crianças e jovens.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Set</div>
+            <div>
+              <div class="cal-month-name">Setembro</div>
+              <div class="cal-month-activity">Setembro Amarelo</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Saúde Mental</span>
+            <p>Evento de prevenção ao suicídio com foco em saúde mental, em parceria com instituições de saúde e educação locais.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Out</div>
+            <div>
+              <div class="cal-month-name">Outubro</div>
+              <div class="cal-month-activity">Mês das Crianças</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Infantil</span>
+            <p>Evento especial com aulas abertas, torneios, oficinas e recreação para crianças de todas as idades.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cal-item reveal">
+        <div class="cal-header" onclick="toggleCal(this)">
+          <div class="cal-month-wrap">
+            <div class="cal-month-badge">Dez</div>
+            <div>
+              <div class="cal-month-name">Dezembro</div>
+              <div class="cal-month-activity">Graduação</div>
+            </div>
+          </div>
+          <span class="cal-arrow">▼</span>
+        </div>
+        <div class="cal-body">
+          <div class="cal-content">
+            <span class="tag">Cerimônia</span>
+            <p>Graduação coletiva das artes marciais, celebrando o progresso e dedicação dos atletas ao longo do ano.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="image.png" alt="Logo AJAM">
+        <div class="footer-logo-text">A.J.A.M</div>
+      </div>
+      <p class="footer-tagline">
+        Associação Jacobinense de Artes Marciais.<br>
+        Difundindo esportes de combate, promovendo saúde e integração em Jacobina, Bahia.
+      </p>
+    </div>
+
+    <div>
+      <div class="footer-section-title">Contato</div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📞</span>
+        <span class="footer-contact-text">(74) 99808-2690<br><small>Tel e WhatsApp</small></span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">✉️</span>
+        <span class="footer-contact-text">ajacobinensedeartesmarciais@hotmail.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📍</span>
+        <span class="footer-contact-text">Jacobina — Bahia<br>Janeiro de 2025</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-section-title">Presidência</div>
+      <div class="footer-presidente">
+        <div class="footer-pres-name">Thiago Oliveira de Andrade</div>
+        <div class="footer-pres-role">Presidente</div>
+        <p class="footer-sign-note">Atenciosamente,<br>em nome de toda a equipe AJAM.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 AJAM — Todos os direitos reservados</span>
+    <span class="footer-cnpj">CNPJ 46.342.344/0001-80</span>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ════════════════════════════════════════════════ -->
+<script>
+  /* ── 1. Menu Mobile (Drawer) ──────────────────────────── */
+  const hamburger = document.getElementById('nav-hamburger');
+  const drawer    = document.getElementById('nav-drawer');
+  const overlay   = document.getElementById('nav-overlay');
+
+  function toggleDrawer() {
+    const isOpen = drawer.classList.toggle('open');
+    overlay.classList.toggle('visible', isOpen);
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('visible');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  /* ── 2. Accordion do Calendário (+ ARIA / teclado) ────── */
+  function toggleCal(header) {
+    const item   = header.closest('.cal-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.cal-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.cal-header').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      header.setAttribute('aria-expanded', 'true');
+    } else {
+      header.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  /* Inicializar ARIA nos headers de acordeão */
+  document.querySelectorAll('.cal-header').forEach(h => {
+    h.setAttribute('role', 'button');
+    h.setAttribute('tabindex', '0');
+    h.setAttribute('aria-expanded', 'false');
+    h.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCal(h); }
+    });
+  });
+
+  /* ── 3. Fade-in ao scrollar ───────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ── 4. Scroll Spy — link ativo na navbar ─────────────── */
+  const sections  = document.querySelectorAll('section[id], footer[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+
+  const spyObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAnchors.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`.nav-links a[data-section="${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-50% 0px -45% 0px' });
+  sections.forEach(s => spyObs.observe(s));
+
+  /* ── 5. Barra de progresso de leitura ────────────────── */
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const scrolled = window.scrollY;
+    const total    = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+  }
+
+  /* ── 6. Scroll indicator hero + back-to-top ──────────── */
+  const scrollIndicator = document.getElementById('scroll-indicator');
+  const backToTop       = document.getElementById('back-to-top');
+
+  function onScroll() {
+    updateProgress();
+    const y = window.scrollY;
+    /* Scroll indicator: esconde após sair do hero */
+    if (scrollIndicator) scrollIndicator.classList.toggle('hidden', y > 80);
+    /* Back to top: aparece após 400px */
+    backToTop.classList.toggle('visible', y > 400);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); /* estado inicial */
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── 7. Animação de contagem nos stats ───────────────── */
+  function animateCount(el) {
+    const target   = parseInt(el.dataset.count, 10);
+    const suffix   = el.dataset.suffix || '';
+    const duration = 1200;
+    const start    = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease     = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target) + (progress === 1 ? suffix : '');
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-count]').forEach(animateCount);
+        statsObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  const statsBox = document.getElementById('stats-box');
+  if (statsBox) statsObs.observe(statsBox);
+</script>
+
+</body>
+</html>
